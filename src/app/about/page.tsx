@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "소개",
-  description:
-    "ArriveUS는 한국인을 위한 미국 정착 가이드입니다. 생활·DMV·은행·의료·세금·이민국·취업·주거를 단계별로 정리합니다.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.about.title,
+  description: staticPageSeo.about.description,
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

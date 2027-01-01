@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { GuideTabs } from "@/components/GuideTabs";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { getRelatedGuides } from "@/content/related";
+import { getGuideSeo } from "@/content/seo";
 import {
   getAllGuideParams,
   getCategory,
@@ -10,6 +13,7 @@ import {
   formatGuideUpdatedAt,
 } from "@/lib/guides";
 import { schemaDate } from "@/lib/dates";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 type PageProps = {
@@ -27,30 +31,13 @@ export async function generateMetadata({
   const guide = getGuide(categorySlug, slug);
   if (!guide) return { title: "가이드" };
   const path = `/guides/${guide.category}/${guide.slug}`;
-  return {
-    title: guide.title,
-    description: guide.summary,
-    alternates: { canonical: path },
-    openGraph: {
-      title: guide.title,
-      description: guide.summary,
-      url: path,
-      type: "article",
-      images: [
-        {
-          url: "/og-arriveus.jpg",
-          width: 1200,
-          height: 630,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: guide.title,
-      description: guide.summary,
-      images: ["/og-arriveus.jpg"],
-    },
-  };
+  const seo = getGuideSeo(guide.category, guide.slug);
+  return pageMetadata({
+    title: seo?.title ?? guide.title,
+    description: seo?.description ?? guide.summary,
+    path,
+    type: "article",
+  });
 }
 
 export default async function GuidePage({ params }: PageProps) {
@@ -177,6 +164,7 @@ export default async function GuidePage({ params }: PageProps) {
       </header>
 
       <GuideTabs guide={guide} />
+      <RelatedLinks links={getRelatedGuides(guide.category, guide.slug)} />
     </div>
   );
 }

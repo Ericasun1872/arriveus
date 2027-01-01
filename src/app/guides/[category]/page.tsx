@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryIcon } from "@/components/icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { getCategorySeo } from "@/content/seo";
 import {
   getCategories,
   getCategory,
   getCategoryFaqs,
   getGuidesByCategory,
 } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 type PageProps = {
@@ -25,11 +27,12 @@ export async function generateMetadata({
   const { category: categorySlug } = await params;
   const category = getCategory(categorySlug);
   if (!category) return { title: "가이드" };
-  return {
-    title: `${category.name} 가이드`,
-    description: category.description,
-    alternates: { canonical: `/guides/${category.slug}` },
-  };
+  const seo = getCategorySeo(category.slug);
+  return pageMetadata({
+    title: seo?.title ?? `${category.name} 가이드`,
+    description: seo?.description ?? category.description,
+    path: `/guides/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps) {
@@ -115,7 +118,7 @@ export default async function CategoryPage({ params }: PageProps) {
             Korean-speaking care
           </p>
           <h2 className="mt-1 text-lg font-semibold text-[var(--ink)]">
-            한국어 의사 찾기 · 주요 도시
+            한인 의사·한국어 병원 찾기 · 주요 도시
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
             시애틀·LA·뉴욕·베이·시카고·DFW·휴스턴·애틀랜타·마이애미·보스턴·북VA

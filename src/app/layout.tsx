@@ -26,9 +26,6 @@ export const metadata: Metadata = {
     template: "%s · ArriveUS",
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,

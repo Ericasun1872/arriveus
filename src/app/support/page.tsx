@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailAction } from "@/components/EmailAction";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "후원·응원·광고·협찬",
-  description:
-    "ArriveUS가 도움이 되셨다면 응원·후원 메일을 보내 주시거나, 광고·협찬·채용 게재를 문의해 주세요.",
-  alternates: { canonical: "/support" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.support.title,
+  description: staticPageSeo.support.description,
+  path: "/support",
+});
 
 export default function SupportPage() {
   const email = siteConfig.contactEmail;

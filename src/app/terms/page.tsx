@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "이용약관",
-  description:
-    "ArriveUS 웹사이트 이용에 관한 일반적인 약관·면책 안내입니다.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.terms.title,
+  description: staticPageSeo.terms.description,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

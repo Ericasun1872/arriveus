@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "채용·광고 문의",
-  description:
-    "ArriveUS 채용 공고 게시판은 검수 후 운영 예정입니다. 지금은 취업 가이드를 이용하고, 게재·광고 문의는 이메일로 보내 주세요.",
-  alternates: { canonical: "/jobs" },
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.jobs.title,
+  description: staticPageSeo.jobs.description,
+  path: "/jobs",
+  index: false,
+});
 
 export default function JobsPage() {
   const email = siteConfig.contactEmail;
