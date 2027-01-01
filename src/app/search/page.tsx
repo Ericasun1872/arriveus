@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideSearch } from "@/components/GuideSearch";
+import { staticPageSeo } from "@/content/seo";
 import { startPaths } from "@/content/start-paths";
 import { getSearchIndex } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "가이드 검색",
-  description:
-    "도착 첫 주, 은행, DMV, 의료, 취업 등 ArriveUS 가이드를 키워드로 검색합니다.",
-  alternates: { canonical: "/search" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.search.title,
+  description: staticPageSeo.search.description,
+  path: "/search",
+  index: false,
+});
 
 export default function SearchPage() {
   const items = getSearchIndex();

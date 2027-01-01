@@ -16,6 +16,22 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "arriveus.vercel.app" }],
+        destination: "https://www.getarriveus.com/",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "arriveus.vercel.app" }],
+        destination: "https://www.getarriveus.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

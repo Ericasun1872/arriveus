@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLinkIcon } from "@/components/icons";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import {
+  doctorRegionSeoDescription,
+  doctorRegionSeoTitle,
+} from "@/content/seo";
 import {
   getKoreanDoctorRegion,
   getKoreanDoctorRegionParams,
+  getKoreanDoctorRegions,
 } from "@/lib/korean-doctors";
+import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ region: string }>;
@@ -20,11 +27,12 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { region: regionSlug } = await params;
   const region = getKoreanDoctorRegion(regionSlug);
-  if (!region || region.comingSoon) return { title: "한국어 의사 찾기" };
-  return {
-    title: `${region.nameKo} 한국어 의사`,
-    description: region.summary,
-  };
+  if (!region || region.comingSoon) return { title: "한인 의사 찾기" };
+  return pageMetadata({
+    title: doctorRegionSeoTitle(region.nameKo),
+    description: doctorRegionSeoDescription(region.nameKo, region.summary),
+    path: `/guides/medical/korean-doctors/${region.slug}`,
+  });
 }
 
 export default async function KoreanDoctorRegionPage({ params }: PageProps) {
@@ -34,6 +42,12 @@ export default async function KoreanDoctorRegionPage({ params }: PageProps) {
   if (!region || region.comingSoon) notFound();
 
   const phrases = region.phrases ?? [];
+  const otherRegions = getKoreanDoctorRegions()
+    .filter((item) => !item.comingSoon && item.slug !== region.slug)
+    .map((item) => ({
+      href: `/guides/medical/korean-doctors/${item.slug}`,
+      label: `${item.nameKo} 한인 의사`,
+    }));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
@@ -61,7 +75,7 @@ export default async function KoreanDoctorRegionPage({ params }: PageProps) {
           {region.nameEn}
         </p>
         <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
-          {region.nameKo} 한국어 진료
+          {region.nameKo} 한인 의사·한국어 진료
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">{region.areaNote}</p>
         <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
@@ -142,6 +156,8 @@ export default async function KoreanDoctorRegionPage({ params }: PageProps) {
           ))}
         </ul>
       </section>
+
+      <RelatedLinks title="다른 지역 한인 의사 찾기" links={otherRegions} />
 
       <p className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs leading-relaxed text-[var(--muted)]">
         ArriveUS는 특정 병원·의사를 보증하지 않습니다. 진료·보험·통역 가능

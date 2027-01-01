@@ -5,8 +5,17 @@ import { heroSlides } from "@/content/hero-slides";
 import { startPaths } from "@/content/start-paths";
 import { immigrationNews } from "@/content/immigration-news";
 import { getDailyTip } from "@/content/tips";
+import { staticPageSeo } from "@/content/seo";
 import { getCategories, getCategory, getNewGuides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: staticPageSeo.home.title,
+  description: staticPageSeo.home.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const categories = getCategories();

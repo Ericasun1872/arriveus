@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLinkIcon } from "@/components/icons";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getFeaturedStates, getStateGuides } from "@/lib/states";
 
-export const metadata: Metadata = {
-  title: "주별 DMV 가이드",
-  description:
-    "거주 주를 선택해 공식 DMV/DOL 링크와 핵심 차이, 시·지역 노트를 확인하세요.",
-  alternates: { canonical: "/guides/dmv/states" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.dmvStates.title,
+  description: staticPageSeo.dmvStates.description,
+  path: "/guides/dmv/states",
+});
 
 export default function StateGuidesPage() {
   const states = getStateGuides();

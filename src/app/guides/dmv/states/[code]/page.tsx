@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLinkIcon } from "@/components/icons";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { stateDoctorLinks } from "@/content/related";
+import { stateSeoDescription, stateSeoTitle } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getStateGuide, getStateGuides } from "@/lib/states";
 
 type PageProps = {
@@ -18,13 +22,14 @@ export async function generateMetadata({
   const { code } = await params;
   const state = getStateGuide(code);
   if (!state) return { title: "주별 가이드" };
-  const seattle = state.localNotes?.some((note) => note.name === "Seattle");
-  return {
-    title: seattle
-      ? `${state.nameKo}·시애틀 DMV 가이드`
-      : `${state.nameKo} DMV 가이드`,
-    description: state.summary,
-  };
+  const seattle = Boolean(
+    state.localNotes?.some((note) => note.name === "Seattle"),
+  );
+  return pageMetadata({
+    title: stateSeoTitle(state.nameKo, seattle),
+    description: stateSeoDescription(state.nameKo, state.summary),
+    path: `/guides/dmv/states/${state.code.toLowerCase()}`,
+  });
 }
 
 export default async function StateGuidePage({ params }: PageProps) {
@@ -218,6 +223,11 @@ export default async function StateGuidePage({ params }: PageProps) {
           </Link>
         </div>
       </section>
+
+      <RelatedLinks
+        title="이 지역 한인 의사·한국어 병원"
+        links={stateDoctorLinks[state.code.toLowerCase()] ?? []}
+      />
 
       <p className="mt-8 text-xs leading-relaxed text-[var(--muted)]">
         본 페이지는 공식 사이트로 가는 길잡이이며 법률 자문이 아닙니다. 수수료,

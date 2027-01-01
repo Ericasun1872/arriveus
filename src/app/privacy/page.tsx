@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { staticPageSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "개인정보 안내",
-  description:
-    "ArriveUS 개인정보·쿠키·문의 메일 처리에 대한 간단한 안내입니다.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata = pageMetadata({
+  title: staticPageSeo.privacy.title,
+  description: staticPageSeo.privacy.description,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
