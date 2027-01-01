@@ -3,6 +3,7 @@ import { CategoryGrid } from "@/components/CategoryGrid";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { heroSlides } from "@/content/hero-slides";
 import { startPaths } from "@/content/start-paths";
+import { immigrationNews } from "@/content/immigration-news";
 import { getDailyTip } from "@/content/tips";
 import { getCategories, getCategory, getNewGuides } from "@/lib/guides";
 import { siteConfig } from "@/lib/site";
@@ -85,6 +86,41 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-7 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">
+            {immigrationNews.monthLabel}
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--ink)]">
+            {immigrationNews.title}
+          </h2>
+          <ul className="mt-5 grid gap-5 md:grid-cols-3">
+            {immigrationNews.items.map((item) => (
+              <li key={item.label}>
+                <p className="text-sm font-semibold text-[var(--ink)]">{item.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+            {immigrationNews.links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-semibold text-[var(--brand)] hover:underline"
+              >
+                {link.label} →
+              </Link>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
+            {immigrationNews.note}
+          </p>
         </div>
       </section>
 
